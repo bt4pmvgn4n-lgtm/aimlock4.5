@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>AIMLOCK V4.5 | FIRE EDITION + RED THEME</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+        body {
+            background: radial-gradient(circle at 20% 30%, #2a0a0a, #0a0202);
+            font-family: 'Segoe UI', 'Poppins', monospace;
+            min-height: 100vh;
+            padding: 20px 20px 95px 20px;
+            color: #ffdddd;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(40, 15, 15, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 52px;
+            border: 1px solid rgba(255, 80, 80, 0.7);
+            box-shadow: 0 25px 40px rgba(0,0,0,0.5), 0 0 20px rgba(255, 50, 50, 0.4);
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        .portal-inner {
+            padding: 28px 26px 36px;
+        }
+        h1, h2 {
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffcc99, #ff4444);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .input-group {
+            margin: 24px 0;
+            position: relative;
+        }
+        input {
+            width: 100%;
+            padding: 14px 22px;
+            background: #2a1010d9;
+            border: 1.5px solid #ff4444;
+            border-radius: 60px;
+            font-size: 1rem;
+            color: #ffdddd;
+            outline: none;
+            padding-right: 90px;
+        }
+        .toggle-visibility {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #5a2020;
+            border: none;
+            color: #ff8888;
+            width: auto;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button, .file-label {
+            background: linear-gradient(95deg, #4a2020, #2a1010);
+            border: 0.6px solid #ff6666;
+            padding: 12px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: #ffcccc;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.15s;
+            width: 100%;
+            text-align: center;
+            display: inline-block;
+        }
+        button:active, .file-label:active { transform: scale(0.97); background: #6a3030; }
+        .status-badge {
+            background: #2a1010d9;
+            border-radius: 40px;
+            padding: 6px 18px;
+            font-size: 0.75rem;
+            display: inline-block;
+            margin: 8px 0;
+        }
+        .info-message {
+            background: #3a1515;
+            border-radius: 30px;
+            padding: 10px 16px;
+            margin-top: 16px;
+            font-size: 0.8rem;
+            color: #ffaa88;
+            text-align: center;
+            border-left: 3px solid #ff6666;
+        }
+        .vertical-features {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .feature-row {
+            background: #2a101ad9;
+            border-radius: 60px;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #ff6666;
+        }
+        .feature-name {
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        .toggle-switch {
+            width: 52px;
+            height: 26px;
+            background: #5a2a2a;
+            border-radius: 40px;
+            display: inline-block;
+            position: relative;
+            cursor: pointer;
+        }
+        .toggle-switch.active {
+            background: #ff4444;
+            box-shadow: 0 0 8px #ff6666;
+        }
+        .toggle-switch::after {
+            content: "";
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 3px;
+            transition: 0.2s;
+        }
+        .toggle-switch.active::after { left: 27px; }
+        hr { border-color: #ff4444; margin: 18px 0; }
+        .key-list {
+            max-height: 380px;
+            overflow-y: auto;
+            background: #1a0505e0;
+            border-radius: 28px;
+            padding: 12px;
+        }
+        .key-entry {
+            background: #2a1010;
+            margin: 8px 0;
+            padding: 12px 16px;
+            border-radius: 32px;
+            font-size: 0.8rem;
+            font-family: monospace;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .countdown-panel {
+            background: #2a1010d9;
+            border-radius: 48px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            border: 1px solid #ff6666;
+        }
+        .timer-digits {
+            font-size: 2.2rem;
+            font-family: monospace;
+            font-weight: bold;
+            letter-spacing: 5px;
+            color: #ff8888;
+            text-shadow: 0 0 8px #ff4444;
+        }
+        .device-counter {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            background: #000000aa;
+            display: inline-block;
+            padding: 6px 22px;
+            border-radius: 60px;
+        }
+        .creator-line {
+            background: linear-gradient(90deg, #3a1515, #1a0505);
+            border-radius: 32px;
+            padding: 8px 16px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .bottom-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: auto;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(16px);
+            border-radius: 60px;
+            border: 1px solid #ff5555;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 20px;
+            z-index: 9999;
+            box-shadow: 0 0 18px rgba(255, 50, 50, 0.5);
+        }
+        .nav-btn {
+            background: radial-gradient(circle at 30% 20%, #4a2020, #1a0505);
+            border: none;
+            border-radius: 100px;
+            padding: 8px 16px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: 0.1s;
+            color: #ffaaaa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 65px;
+            box-shadow: 0 2px 6px black;
+            border-bottom: 2px solid #ff5555;
+        }
+        .nav-btn.active {
+            background: radial-gradient(circle at 30% 20%, #ff4444, #aa2222);
+            color: black;
+            text-shadow: 0 0 2px white;
+            border-bottom: 2px solid #ffaaaa;
+            box-shadow: 0 0 12px #ff4444;
+        }
+        .nav-icon { font-size: 1.3rem; }
+        /* FIRE EFFECT - small flames */
+        .fire {
+            position: fixed;
+            bottom: -10px;
+            pointer-events: none;
+            z-index: 9998;
+            font-size: 0.8em;
+            opacity: 0.7;
+            animation: flameRise linear forwards;
+        }
+        @keyframes flameRise {
+            0% {
+                transform: translateY(0px) translateX(0px) scale(0.8);
+                opacity: 0.9;
+            }
+            50% {
+                transform: translateY(-50vh) translateX(10px) scale(1.1);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(-8px) scale(0.5);
+                opacity: 0;
+            }
+        }
+        .file-upload-area {
+            background: #2a1010;
+            border-radius: 38px;
+            padding: 16px;
+            margin: 16px 0;
+            border: 1px dashed #ff5555;
+        }
+        .selected-file {
+            background: #3a1515;
+            padding: 8px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 8px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin: 12px 0;
+        }
+        input[type="file"] { display: none; }
+    </style>
+</head>
+<body>
+<div id="appRoot"></div>
+<div class="bottom-nav" id="bottomNavBar" style="display: none;">
+    <div class="nav-btn" data-page="1"><div class="nav-icon">🔥</div><span>TRANG 1</span><span style="font-size:9px;">KEY</span></div>
+    <div class="nav-btn" data-page="2"><div class="nav-icon">⚡</div><span>TRANG 2</span><span style="font-size:9px;">FEATURE</span></div>
+    <div class="nav-btn" data-page="3"><div class="nav-icon">👑</div><span>TRANG 3</span><span style="font-size:9px;">ADMIN</span></div>
+    <div class="nav-btn" data-page="4"><div class="nav-icon">⏱️</div><span>TRANG 4</span><span style="font-size:9px;">COUNTDOWN</span></div>
+</div>
+<script>
+    // FIRE EFFECT - small flames rising
+    function startFireEffect() {
+        const container = document.createElement('div');
+        container.style.position = 'fixed';
+        container.style.top = '0';
+        container.style.left = '0';
+        container.style.width = '100%';
+        container.style.height = '100%';
+        container.style.pointerEvents = 'none';
+        container.style.zIndex = '9997';
+        document.body.appendChild(container);
+        
+        function createFire() {
+            const fire = document.createElement('div');
+            fire.classList.add('fire');
+            const flames = ['🔥', '💥', '✨', '⚡', '💢'];
+            fire.innerHTML = flames[Math.floor(Math.random() * flames.length)];
+            fire.style.left = Math.random() * 100 + '%';
+            fire.style.bottom = '-10px';
+            const size = Math.random() * 10 + 10;
+            fire.style.fontSize = size + 'px';
+            const duration = Math.random() * 3 + 2.5;
+            fire.style.animationDuration = duration + 's';
+            fire.style.animationDelay = Math.random() * 2 + 's';
+            fire.style.opacity = Math.random() * 0.6 + 0.3;
+            container.appendChild(fire);
+            setTimeout(() => fire.remove(), (duration + 0.5) * 1000);
+        }
+        setInterval(createFire, 180);
+    }
+    
+    // DATABASE
+    const STORAGE_KEYS = 'aimlock_fire_db';
+    const ACTIVE_SESSION = 'aimlock_session_fire';
+    
+    function getDeviceId() {
+        let dev = localStorage.getItem('dev_unique_fire');
+        if(!dev){
+            dev = 'DEV_' + Math.random().toString(36).substring(2,10) + Date.now().toString(36);
+            localStorage.setItem('dev_unique_fire', dev);
+        }
+        return dev;
+    }
+    
+    function createKeyObject(level, daysValid, maxDevices, customKey = null) {
+        let finalKey = "";
+        if(level === 'admin') finalKey = "NQT-2811-2013";
+        else if(level === 'manager') finalKey = "NQT-2811-2012";
+        else if(level === 'noble') {
+            if(customKey) finalKey = customKey;
+            else finalKey = `NQT-${Math.floor(1000+Math.random()*9000)}-${Math.floor(1000+Math.random()*9000)}`;
+        } else {
+            finalKey = `NQT-${Math.floor(100+Math.random()*900)}-${Math.floor(100+Math.random()*900)}`;
+        }
+        const expiry = new Date();
+        let permanent = false;
+        if(daysValid === -1) {
+            expiry.setFullYear(expiry.getFullYear() + 10);
+            permanent = true;
+        } else expiry.setDate(expiry.getDate() + daysValid);
+        return {
+            key: finalKey,
+            level: level,
+            expiry: expiry.toISOString(),
+            maxDevices: maxDevices,
+            usedDevices: [],
+            permanent: permanent,
+        };
+    }
+    
+    function initDB() {
+        let db = localStorage.getItem(STORAGE_KEYS);
+        if(!db) {
+            const admin = createKeyObject('admin', 3650, 9999);
+            admin.key = "NQT-2811-2013";
+            const manager = createKeyObject('manager', 3650, 9999);
+            manager.key = "NQT-2811-2012";
+            let noble1 = createKeyObject('noble', -1, 20);
+            let noble2 = createKeyObject('noble', -1, 20);
+            let com1 = createKeyObject('common', 2, 50);
+            let com2 = createKeyObject('common', 3, 50);
+            let com3 = createKeyObject('common', 2, 50);
+            db = [admin, manager, noble1, noble2, com1, com2, com3];
+            localStorage.setItem(STORAGE_KEYS, JSON.stringify(db));
+        }
+    }
+    
+    function autoGenerateDaily() {
+        let keys = JSON.parse(localStorage.getItem(STORAGE_KEYS));
+        const today = new Date().toISOString().slice(0,10);
+        const last = localStorage.getItem('last_gen_fire');
+        if(last === today) return;
+        const now = new Date();
+        keys = keys.filter(k => {
+            if(k.permanent) return true;
+            if(k.level === 'admin' || k.level === 'manager') return true;
+            return new Date(k.expiry) > now;
+        });
+        for(let i=0;i<10;i++) {
+            let days = Math.random() > 0.5 ? 2 : 3;
+            keys.push(createKeyObject('common', days, 50));
+        }
+        for(let i=0;i<2;i++) keys.push(createKeyObject('noble', -1, 20));
+        localStorage.setItem(STORAGE_KEYS, JSON.stringify(keys));
+        localStorage.setItem('last_gen_fire', today);
+    }
+    
+    function activateKey(keyStr) {
+        let keys = JSON.parse(localStorage.getItem(STORAGE_KEYS));
+        const keyObj = keys.find(k => k.key === keyStr);
+        if(!keyObj) return { ok: false, msg: "KEY không hợp lệ" };
+        const now = new Date();
+        if(new Date(keyObj.expiry) < now && !keyObj.permanent) return { ok: false, msg: "KEY đã hết hạn" };
+        const device = getDeviceId();
+        if(!keyObj.usedDevices.includes(device)) {
+            if(keyObj.usedDevices.length >= keyObj.maxDevices) return { ok: false, msg: `Đã đạt giới hạn ${keyObj.maxDevices} thiết bị` };
+            keyObj.usedDevices.push(device);
+            localStorage.setItem(STORAGE_KEYS, JSON.stringify(keys));
+        }
+        return { ok: true, keyData: keyObj };
+    }
+    
+    function getRemainingTime(keyData) {
+        const now = new Date().getTime();
+        const exp = new Date(keyData.expiry).getTime();
+        if(keyData.permanent) return { totalSec: Infinity, formatted: "♾️ VĨNH VIỄN" };
+        let diffSec = Math.max(0, Math.floor((exp - now) / 1000));
+        let hours = Math.floor(diffSec / 3600);
+        let minutes = Math.floor((diffSec % 3600) / 60);
+        let seconds = diffSec % 60;
+        let formatted = `${hours.toString().padStart(2,'0')}:${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+        return { totalSec: diffSec, formatted: formatted };
+    }
+    
+    let currentKey = null;
+    let timerInterval = null;
+    
+    function setActiveNav(pageNum) {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            if(btn.getAttribute('data-page') === String(pageNum)) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+    }
+    
+    function bindToggleWithNotify(toggleId, featureName) {
+        const el = document.getElementById(toggleId);
+        if(!el) return;
+        el.classList.remove('active');
+        el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const willBeActive = !el.classList.contains('active');
+            if(willBeActive) {
+                alert(`✅ ĐÃ BẬT: ${featureName}`);
+            } else {
+                alert(`❌ ĐÃ TẮT: ${featureName}`);
+            }
+            el.classList.toggle('active');
+            localStorage.setItem(`toggle_${toggleId}`, el.classList.contains('active'));
+        });
+    }
+    
+    function parseTxtAndActivate(content) {
+        const lines = content.split(/\r?\n/);
+        const features = {
+            fixRungTog: false,
+            fixLoTog: false,
+            aimTog: false,
+            sensiTog: false,
+            antibanTog: false
+        };
+        for(let line of lines) {
+            line = line.trim();
+            if(line.startsWith('#') || line === '') continue;
+            if(line.includes('=')) {
+                let [key, value] = line.split('=');
+                key = key.trim().toUpperCase();
+                value = value.trim();
+                const isActive = (value === '1');
+                if(key === 'FIX_RUNG') features.fixRungTog = isActive;
+                else if(key === 'FIX_LO') features.fixLoTog = isActive;
+                else if(key === 'AIMLOCK_70_80') features.aimTog = isActive;
+                else if(key === 'NHANH_MAN') features.sensiTog = isActive;
+                else if(key === 'ANTIBAN_CHECK') features.antibanTog = isActive;
+            }
+        }
+        for(const [toggleId, active] of Object.entries(features)) {
+            localStorage.setItem(`toggle_${toggleId}`, active ? 'true' : 'false');
+            const toggleEl = document.getElementById(toggleId);
+            if(toggleEl) {
+                if(active) toggleEl.classList.add('active');
+                else toggleEl.classList.remove('active');
+            }
+        }
+        const activeCount = Object.values(features).filter(v => v === true).length;
+        alert(`🔥 ĐÃ KÍCH HOẠT ${activeCount}/5 CHỨC NĂNG TỪ FILE TXT!`);
+    }
+    
+    function renderPage1() {
+        return `
+        <div class="glass-panel">
+            <div class="portal-inner" style="text-align:center">
+                <div style="font-size:2rem;font-weight:800;">AIMLOCK SUPER V4.5</div>
+                <div style="margin-bottom:16px; color:#ff6666">🔥 FIRE EDITION 🔥</div>
+                <div class="creator-line">🧑‍💻 Nguyễn Quang Tiến | Creator Aimlock👑</div>
+                <div class="input-group">
+                    <input type="password" id="keyInput" placeholder="🔐 NHẬP KEY KÍCH HOẠT">
+                    <button class="toggle-visibility" id="toggleKeyBtn">HIỆN</button>
+                </div>
+                <button id="unlockBtn">MỞ KHÓA & VÀO HỆ THỐNG</button>
+                <div class="info-message">
+                    📱 THÔNG BÁO: LIÊN HỆ HỖ TRỢ <span style="color:#ff8888; font-weight:bold;">0363200885</span> ĐỂ LẤY KEY VIP
+                </div>
+                <div class="status-badge">Hệ thống sinh key tự động · Bảo mật thiết bị</div>
+            </div>
+        </div>`;
+    }
+    
+    function renderPage2(keyData) {
+        const levelMap = {admin:"👑 ADMIN", manager:"⚙️ QUẢN TRỊ", noble:"💎 QUÝ TỘC", common:"🛡️ DÂN THƯỜNG"};
+        return `
+        <div class="glass-panel">
+            <div class="portal-inner">
+                <div style="display:flex; justify-content:space-between; flex-wrap:wrap;">
+                    <h2>AIMLOCK VIP ENGINE ${levelMap[keyData.level]}</h2>
+                    <span class="status-badge">📱 ${getDeviceId().slice(0,14)}</span>
+                </div>
+                <div class="creator-line" style="margin:12px 0;">🧑‍🚀 Người tạo ra Aimlock👑: <strong style="color:#ff8888">NQuangTiến</strong> | 📞 0363200885</div>
+                
+                <div class="vertical-features">
+                    <div class="feature-row"><span class="feature-name">🔧 FIX RUNG</span><div class="toggle-switch" id="fixRungTog"></div></div>
+                    <div class="feature-row"><span class="feature-name">🌀 FIX LỐ</span><div class="toggle-switch" id="fixLoTog"></div></div>
+                    <div class="feature-row"><span class="feature-name">🎯 AIMLOCK 70-80%</span><div class="toggle-switch" id="aimTog"></div></div>
+                    <div class="feature-row"><span class="feature-name">📱 NHẠY MÀN</span><div class="toggle-switch" id="sensiTog"></div></div>
+                    <div class="feature-row"><span class="feature-name">🛡️ ANTIBAN CHECK</span><div class="toggle-switch" id="antibanTog"></div></div>
+                </div>
+                
+                <div class="file-upload-area">
+                    <label class="file-label" for="configFile">📂 CHỌN TỆP .TXT (KÍCH HOẠT)</label>
+                    <input type="file" id="configFile" accept=".txt">
+                    <div id="fileInfo" class="selected-file">Chưa có tệp nào được chọn</div>
+                    <button id="confirmFileBtn" style="margin-top:12px;">✅ XÁC NHẬN & KÍCH HOẠT</button>
+                    <div class="btn-group" style="margin-top:16px;">
+                        <button id="applyFreeFireBtn">🔥 FREE FIRE THƯỜNG</button>
+                        <button id="applyFreeFireMaxBtn">💀 FREE FIRE MAX</button>
+                    </div>
+                </div>
+                <div class="status-badge">✨ Bấm vào từng nút để bật/tắt chức năng</div>
+            </div>
+        </div>`;
+    }
+    
+    function renderPage3(keyData, allKeys) {
+        const isAdmin = keyData.level === 'admin';
+        const isManager = keyData.level === 'manager';
+        let keyListHtml = `<div style="font-weight:bold; margin:12px 0;">🗝️ DANH SÁCH KEY TOÀN HỆ THỐNG</div>`;
+        if(isAdmin || isManager) {
+            let filtered = allKeys.filter(k => isAdmin ? true : k.level !== 'admin');
+            keyListHtml += `<div class="key-list">` + filtered.map(k => {
+                const expDate = new Date(k.expiry);
+                const nowDate = new Date();
+                let timeLabel = k.permanent ? "♾️ VĨNH VIỄN" : `${Math.ceil((expDate-nowDate)/(1000*3600*24))} ngày còn`;
+                let levelIcon = {admin:"👑 ADMIN", manager:"🔰 QUẢN TRỊ", noble:"💠 QUÝ TỘC", common:"🧑 DÂN THƯỜNG"}[k.level];
+                return `<div class="key-entry"><span><b>${k.key}</b> | ${levelIcon} | ${timeLabel}</span><span class="device-info">📟 ${k.usedDevices.length}/${k.maxDevices} TB</span></div>`;
+            }).join('') + `</div>`;
+        } else {
+            keyListHtml = `<div class="key-list">🔒 Chỉ ADMIN/QUẢN TRỊ mới xem danh sách key.</div>`;
+        }
+        const levelName = {admin:"ADMIN TỐI CAO", manager:"QUẢN TRỊ CẤP CAO", noble:"QUÝ TỘC VĨNH VIỄN", common:"DÂN THƯỜNG"}[keyData.level];
+        return `
+        <div class="glass-panel">
+            <div class="portal-inner">
+                <h2>🏆 CẤP ĐỘ: ${levelName}</h2>
+                <div class="status-badge">🔑 ${keyData.key}</div>
+                ${keyListHtml}
+            </div>
+        </div>`;
+    }
+    
+    function renderPage4(keyData) {
+        const used = keyData.usedDevices.length;
+        const maxDev = keyData.maxDevices;
+        const remain = getRemainingTime(keyData);
+        return `
+        <div class="glass-panel">
+            <div class="portal-inner">
+                <h2>⏳ THỜI GIAN SỬ DỤNG KEY</h2>
+                <div class="countdown-panel">
+                    <div class="timer-digits" id="countdownDisplay">${remain.formatted === "♾️ VĨNH VIỄN" ? "♾️ VĨNH VIỄN" : remain.formatted}</div>
+                    <div class="device-counter">📟 THIẾT BỊ ĐÃ DÙNG: ${used} / ${maxDev}</div>
+                </div>
+                <div style="margin-top:12px; text-align:center;">*Thời gian thực (giờ:phút:giây)</div>
+            </div>
+        </div>`;
+    }
+    
+    function stopTimer() { if(timerInterval) clearInterval(timerInterval); timerInterval = null; }
+    
+    function updateCountdownTimer(keyData) {
+        const dispDiv = document.getElementById('countdownDisplay');
+        if(dispDiv) {
+            const remain = getRemainingTime(keyData);
+            dispDiv.innerText = remain.formatted === "♾️ VĨNH VIỄN" ? "♾️ VĨNH VIỄN" : remain.formatted;
+            if(remain.totalSec === 0 && remain.formatted !== "♾️ VĨNH VIỄN") {
+                if(timerInterval) clearInterval(timerInterval);
+                alert("KEY HẾT HẠN! Đăng xuất.");
+                localStorage.removeItem(ACTIVE_SESSION);
+                currentKey = null;
+                document.getElementById('bottomNavBar').style.display = 'none';
+                renderApp();
+            }
+        }
+    }
+    
+    function switchToPage(pageNum) {
+        if(!currentKey && pageNum !== 1) {
+            alert("Vui lòng nhập key ở trang 1 trước");
+            renderPageContent(1);
+            setActiveNav(1);
+            return;
+        }
+        renderPageContent(pageNum);
+        setActiveNav(pageNum);
+    }
+    
+    function renderPageContent(pageNum) {
+        const container = document.getElementById('appRoot');
+        if(pageNum === 1) {
+            stopTimer();
+            container.innerHTML = renderPage1();
+            const keyInput = document.getElementById('keyInput');
+            const toggleBtn = document.getElementById('toggleKeyBtn');
+            if(toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    if(keyInput.type === 'password') {
+                        keyInput.type = 'text';
+                        toggleBtn.innerText = 'ẨN';
+                    } else {
+                        keyInput.type = 'password';
+                        toggleBtn.innerText = 'HIỆN';
+                    }
+                });
+            }
+            document.getElementById('unlockBtn').addEventListener('click', () => {
+                const entered = document.getElementById('keyInput').value.trim();
+                const result = activateKey(entered);
+                if(result.ok) {
+                    localStorage.setItem(ACTIVE_SESSION, entered);
+                    currentKey = result.keyData;
+                    document.getElementById('bottomNavBar').style.display = 'flex';
+                    switchToPage(2);
+                } else alert("LỖI: "+result.msg);
+            });
+        } 
+        else if(pageNum === 2 && currentKey) {
+            stopTimer();
+            container.innerHTML = renderPage2(currentKey);
+            const toggleIds = ["fixRungTog","fixLoTog","aimTog","sensiTog","antibanTog"];
+            toggleIds.forEach(id => {
+                const el = document.getElementById(id);
+                if(el) {
+                    el.classList.remove('active');
+                    const saved = localStorage.getItem(`toggle_${id}`) === 'true';
+                    if(saved) el.classList.add('active');
+                }
+            });
+            bindToggleWithNotify("fixRungTog", "FIX RUNG");
+            bindToggleWithNotify("fixLoTog", "FIX LỐ");
+            bindToggleWithNotify("aimTog", "AIMLOCK 70-80%");
+            bindToggleWithNotify("sensiTog", "NHẠY MÀN");
+            bindToggleWithNotify("antibanTog", "ANTIBAN CHECK");
+            
+            const fileInput = document.getElementById('configFile');
+            const fileInfoDiv = document.getElementById('fileInfo');
+            let currentFile = null;
+            fileInput.addEventListener('change', (e) => {
+                if(e.target.files.length > 0) {
+                    currentFile = e.target.files[0];
+                    if(currentFile.name.endsWith('.txt')) {
+                        fileInfoDiv.innerText = `📄 Đã chọn: ${currentFile.name}`;
+                    } else {
+                        fileInfoDiv.innerText = '❌ Vui lòng chọn file .txt';
+                        currentFile = null;
+                        fileInput.value = '';
+                    }
+                }
+            });
+            document.getElementById('confirmFileBtn').addEventListener('click', () => {
+                if(currentFile && currentFile.name.endsWith('.txt')) {
+                    const reader = new FileReader();
+                    reader.onload = function(evt) {
+                        const content = evt.target.result;
+                        parseTxtAndActivate(content);
+                        localStorage.setItem('temp_config_content', content);
+                    };
+                    reader.readAsText(currentFile);
+                } else {
+                    alert('Hãy chọn file .txt hợp lệ');
+                }
+            });
+            document.getElementById('applyFreeFireBtn').addEventListener('click', () => {
+                alert('🔥 ĐÃ ÁP DỤNG CẤU HÌNH CHO FREE FIRE THƯỜNG');
+            });
+            document.getElementById('applyFreeFireMaxBtn').addEventListener('click', () => {
+                alert('💀 ĐÃ ÁP DỤNG CẤU HÌNH CHO FREE FIRE MAX');
+            });
+        }
+        else if(pageNum === 3 && currentKey) {
+            stopTimer();
+            const allKeys = JSON.parse(localStorage.getItem(STORAGE_KEYS));
+            container.innerHTML = renderPage3(currentKey, allKeys);
+        }
+        else if(pageNum === 4 && currentKey) {
+            stopTimer();
+            container.innerHTML = renderPage4(currentKey);
+            if(timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if(currentKey) updateCountdownTimer(currentKey);
+            }, 1000);
+            updateCountdownTimer(currentKey);
+        }
+        else {
+            if(!currentKey && pageNum !== 1) switchToPage(1);
+        }
+    }
+    
+    function renderApp() {
+        autoGenerateDaily();
+        const sessionKey = localStorage.getItem(ACTIVE_SESSION);
+        if(sessionKey) {
+            const act = activateKey(sessionKey);
+            if(act.ok) {
+                currentKey = act.keyData;
+                document.getElementById('bottomNavBar').style.display = 'flex';
+                renderPageContent(2);
+                setActiveNav(2);
+                return;
+            } else {
+                localStorage.removeItem(ACTIVE_SESSION);
+                currentKey = null;
+            }
+        }
+        document.getElementById('bottomNavBar').style.display = 'none';
+        renderPageContent(1);
+        setActiveNav(1);
+    }
+    
+    function bindNavEvents() {
+        const btns = document.querySelectorAll('.nav-btn');
+        btns.forEach(btn => {
+            btn.removeEventListener('click', (e) => {});
+            btn.addEventListener('click', (e) => {
+                const page = parseInt(btn.getAttribute('data-page'));
+                switchToPage(page);
+            });
+        });
+    }
+    
+    initDB();
+    startFireEffect();
+    renderApp();
+    setInterval(bindNavEvents, 150);
+    bindNavEvents();
+</script>
+</body>
+</html>
